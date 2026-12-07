@@ -1,0 +1,17 @@
+# Environment & secrets
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Temporary & runtime files
+tmp/
+*.tmp
+
+# Build artifacts
+/ZTI2
+/Main
+*.exe
+*.out

@@ -1,7 +1,7 @@
 {
   "titel": "ZTIS-Kanon: Positionsmodell und Synthese",
   "stand": "2026-10-26",
-  "quelle": "festgelegt von Roman; Main.go richtet sich danach und prueft sich in der Saeule KANON gegen diese Datei",
+  "quelle": "festgelegt vom Maintainer; Main.go richtet sich danach und prueft sich in der Saeule KANON gegen diese Datei",
   "grundsatz": [
     "ZTIS (Objekt), ABCD (Operator), Zoom (Router) und Bit 0/1 (Syncpunkt) sind dieselbe Einheit aus verschiedenen Sichten. Es gibt keine Hierarchie und kein 'unten'.",
     "Z, T, I und S sind untrennbar: 'Wasser stroemt', nicht Z=Wasser und T=Stroemung. Nimmt man eins weg, geht keins. Jedes T, jedes I und jedes S ist selbst ein volles ZTIS.",
@@ -52,7 +52,7 @@
         null,
         null
       ],
-      "offen": "Beschriftung und Reihenfolge (Meso, Makro, Mikro, ...) legt Roman fest"
+      "offen": "Beschriftung und Reihenfolge (Meso, Makro, Mikro, ...) legt der Maintainer fest"
     }
   },
   "normalform": {
@@ -68,7 +68,7 @@
       "rechts, mitte, links (+1)",
       "oben, links, mitte, unten, rechts -> 2x (3+1): oben/mitte/unten und links/mitte/rechts"
     ],
-    "offen": "Wie im Einzelfall geteilt oder aufgefuellt wird (welches Glied geteilt, womit aufgefuellt) legt Roman fest"
+    "offen": "Wie im Einzelfall geteilt oder aufgefuellt wird (welches Glied geteilt, womit aufgefuellt) legt der Maintainer fest"
   },
   "adresse": {
     "nie_vollstaendig": "Die Adresse ist offen: Begriffe lassen sich jederzeit ersetzen, neue Reihen kommen als weitere Sichten dazu.",
