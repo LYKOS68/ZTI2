@@ -1701,9 +1701,9 @@ func pruefeGraph(zs []planAufgabe) []string {
 			}
 			switch farbe[d] {
 			case 1:
-				probleme = append(probleme, "Zyklus: "+strings.Join(append(slices.Clone(pfad), k, d), " -> "))
+				probleme = append(probleme, "Zyklus: "+strings.Join(append(pfad, k, d), " -> "))
 			case 0:
-				besuch(d, append(slices.Clone(pfad), k))
+				besuch(d, append(pfad, k))
 			}
 		}
 		farbe[k] = 2
@@ -1914,13 +1914,11 @@ func zeitplanRechnen(zs []planAufgabe, st map[string]string) (reihe []planZeit, 
 		ende = max(ende, pz.Ende)
 		z[id] = pz
 	}
-	spaetEnde := map[string]int64{}
 	for _, id := range slices.Backward(topo) {
 		lf := ende
 		for _, n := range nach[id] {
 			lf = min(lf, z[n].LS)
 		}
-		spaetEnde[id] = lf
 		z[id].LS = lf - z[id].Dauer
 	}
 
