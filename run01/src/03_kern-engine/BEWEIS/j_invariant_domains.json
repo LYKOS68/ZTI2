@@ -1,0 +1,33 @@
+{
+  "beweise": {
+    "A_J_Invariante": {
+      "pass": true,
+      "tests": 8,
+      "klassen": 2,
+      "beispiel": "Lagebild/lagebild -> Z, Quelle/quelle -> I"
+    },
+    "A2_Gate_Mathe": {
+      "pass": true,
+      "gate_ok": 1,
+      "gate_bad": 0
+    },
+    "B_Hardware_Mathe": {
+      "pass": true,
+      "klassen": 3,
+      "vektoren": 10000,
+      "mismatches": 0
+    },
+    "C_FPGA_physisch": {
+      "pass": false,
+      "status": "OFFEN",
+      "grund": "STUFE_3B OFFEN"
+    }
+  },
+  "ergebnis": "A PASS, A2 PASS, B PASS, C OFFEN",
+  "methode": "J_ZTIS Canon->J Äquivalenz + Gatter-Mathe 3+1 Schranke, gleiche Berechnungsmethode für Julien-Domänen und Hardware",
+  "domänen": [
+    "Lagebild Z/T/I/S",
+    "GK-CHECK Z/T/I/S",
+    "Hardware z/t/phi"
+  ]
+}

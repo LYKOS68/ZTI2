@@ -1,0 +1,45 @@
+{
+  "nachweis_stufe": "STUFE_1_ARCHITEKTUR_FORMAL_PROVEN",
+  "gatter_gesamt": 64,
+  "bloecke": {
+    "Z_gatter_0_15": "16-Bit Zustand Register",
+    "T_gatter_16_31": "16-Bit Transformation Register",
+    "I_gatter_32_47": "16-Bit Gate Logik",
+    "PHI_gatter_48_63": "16-Bit Phasen Zähler"
+  },
+  "ergebnis": "BESTANDEN",
+  "protokoll": [
+    {
+      "schritt": 1,
+      "fall": "VALIDE_TRANSFORMATION",
+      "ergebnis": {
+        "takt": 0,
+        "eingabe_T": "0x5",
+        "z0": "0x100",
+        "gate_bit": 1,
+        "gate_mask": "0x105",
+        "z1": "0x105",
+        "phi1": 1,
+        "status": "UPDATED",
+        "dauer_ns": 2300,
+        "invariante_bestanden": true
+      }
+    },
+    {
+      "schritt": 2,
+      "fall": "LEERLAUF_DUPLIKAT",
+      "ergebnis": {
+        "takt": 1,
+        "eingabe_T": "0x0",
+        "z0": "0x105",
+        "gate_bit": 0,
+        "gate_mask": "0x105",
+        "z1": "0x105",
+        "phi1": 2,
+        "status": "CLEAN",
+        "dauer_ns": 2100,
+        "invariante_bestanden": true
+      }
+    }
+  ]
+}

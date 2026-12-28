@@ -1,0 +1,62 @@
+{
+  "prozess": "GK-CHECK 3-Axis",
+  "quelle": "https://kostenkiller-gastro.loewen-codex.com",
+  "fälle": [
+    {
+      "id": "F1_ZTI",
+      "kette": [
+        "Z",
+        "T",
+        "I",
+        "II",
+        "COMMIT"
+      ],
+      "Gate_geschrieben": true,
+      "I7": "PASS",
+      "pass": true
+    },
+    {
+      "id": "F2_ABCD",
+      "permutation": [
+        "ALPHA",
+        "BRAVO",
+        "CHARLIE",
+        "DELTA"
+      ],
+      "I6": "PASS",
+      "pass": true
+    },
+    {
+      "id": "F3_ZOOM_SEK",
+      "G1": "PASS",
+      "I6": "PASS",
+      "sektionen": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5"
+      ],
+      "pass": true
+    },
+    {
+      "id": "F4_CROSS",
+      "kopplung": "ZTI<->ABCD<->ZOOM+SEK nur IDs",
+      "negativ": "ZOOM+SEK Gate UNGUELTIG PASS",
+      "pass": true
+    }
+  ],
+  "ergebnis": "PASS",
+  "invarianten": {
+    "G1": "ebenen_gesetz identisch in 3 YAMLs",
+    "I7_ZTI": "ZTI keine zoom/sektion/layer/operator",
+    "I6_ABCD": "ABCD keine zoom/sektion",
+    "I6_ZOOM_SEK": "ZOOM+SEK Loop keine zoom/sektion",
+    "Gate": "Gate nur aus ZTI/ABCD, nicht aus ZOOM+SEK"
+  },
+  "offene": {
+    "O1": "CHARLIE vs DELTA RESET BEOBACHTET OFFEN",
+    "O2": "S5 BIT1 CLEAN vs UPDATED BEOBACHTET OFFEN",
+    "C_FPGA": "OFFEN"
+  }
+}

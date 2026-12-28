@@ -1,0 +1,46 @@
+{
+  "beweisstueck": "16-zti_corrupt_library",
+  "ziel": "Lesbare, inhaltlich korrupte Bibliotheksdatei wird von 'Datei fehlt' unterschieden und dennoch sauber als STOERFALL geheilt.",
+  "invariante": "Datei vorhanden + nicht UTF-8-dekodierbar => eigener Fehlertext ('dekodierbar'), state.status == CLEAN, state.konsistent() == True",
+  "ergebnis": "BESTANDEN",
+  "code_hash": "9eddceefee301d8bd16c76cd7c51882ca176301adba2c50116dfacb865a232e1",
+  "protokoll": [
+    {
+      "test": "1_KORRUPTE_DATEI_VORHANDEN",
+      "data": {
+        "fall": "STOERFALL",
+        "bit": 0,
+        "fehler": "Datei nicht als UTF-8 dekodierbar: C:\\Users\\RPC\\AppData\\Local\\Temp\\tmpa_fhsgq4 ('utf-8' codec can't decode byte 0xff in position 24: invalid start byte)",
+        "z0": {
+          "lib_hash": null,
+          "lib_len": -1,
+          "lib_ok": false,
+          "loop_tick": 0,
+          "loop_status": "SLEEP",
+          "loop_data": null,
+          "loop_konsistent": true
+        },
+        "t": {
+          "exception": "ValueError"
+        },
+        "i": {
+          "gate": "ERROR"
+        },
+        "delta": {
+          "geschrieben": false,
+          "reset": true
+        },
+        "z1": {
+          "lib_hash": null,
+          "lib_len": -1,
+          "lib_ok": false,
+          "loop_tick": 1,
+          "loop_status": "CLEAN",
+          "loop_data": null,
+          "loop_konsistent": true
+        },
+        "pass": true
+      }
+    }
+  ]
+}

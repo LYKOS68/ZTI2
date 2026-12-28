@@ -1,0 +1,44 @@
+{
+  "prozess": "Praxis Copilot Anmeldung->Vorbereitung->Rückruf",
+  "quelle": "https://loewen-codex.com/einheiten/praxis-copilot/",
+  "fälle": [
+    {
+      "id": "F1_ZTI",
+      "ZTI_ID": "ZTI-PRAXIS-001",
+      "kette": [
+        "Z",
+        "T",
+        "I",
+        "II",
+        "COMMIT"
+      ],
+      "I7": "PASS",
+      "pass": true
+    },
+    {
+      "id": "F2_ABCD",
+      "ABCD_ID": "ABCD-PRAXIS-001",
+      "I6": "PASS",
+      "pass": true
+    },
+    {
+      "id": "F3_ZOOM_SEK",
+      "COORD_ID": "ZS-PRAXIS-001",
+      "G1": "PASS",
+      "I6": "PASS",
+      "pass": true
+    },
+    {
+      "id": "F4_CROSS",
+      "kopplung": "ZTI-PRAXIS-001->ABCD-PRAXIS-001+ZS-PRAXIS-001",
+      "Gate": 1,
+      "negativ": "ZOOM->Gate UNGUELTIG PASS",
+      "pass": true
+    },
+    {
+      "id": "F4b_unvollstaendig",
+      "pass": true
+    }
+  ],
+  "ergebnis": "PASS"
+}

@@ -1,0 +1,216 @@
+{
+  "beweisstueck": "zti_runner_integration",
+  "kette": "Z0 -> T -> I -> S/Delta -> Z1",
+  "faelle_geprueft": [
+    "LEERLAUF",
+    "SCHREIBEN",
+    "STOERFALL",
+    "NEUER_FAKT_ABGELEHNTE_ABLEITUNG"
+  ],
+  "ergebnis": "BESTANDEN",
+  "code_hash": "9eddceefee301d8bd16c76cd7c51882ca176301adba2c50116dfacb865a232e1",
+  "protokoll": [
+    {
+      "test": "1_LEERLAUF",
+      "data": {
+        "fall": "LEERLAUF_ODER_SKIP",
+        "bit": 0,
+        "z0": {
+          "lib_hash": "315eeb8be960ebcaa0ea8e83c78520b2b0e1e2357dfbd1883cb468041135fca8",
+          "lib_len": 2,
+          "lib_ok": true,
+          "loop_tick": 0,
+          "loop_status": "SLEEP",
+          "loop_data": null,
+          "loop_konsistent": true
+        },
+        "t": {
+          "neuer_fakt": "Fakt 1: ZTI definiert den Prozess.",
+          "rohfakt_gespeichert": false,
+          "bedarf": "ZTI Prozess",
+          "ergebnis": {
+            "prompt": "Fakt 1: ZTI definiert den Prozess.",
+            "herkunft": [
+              "Fakt 1: ZTI definiert den Prozess."
+            ],
+            "antwort": "Fakt 1: ZTI definiert den Prozess.",
+            "prompt_hash": "2cf1eb2422effb7a61207bde900dcf6547359ce8e10d82673568a8916f5e1fcd",
+            "leer": false,
+            "wiederholt": false
+          }
+        },
+        "i": {
+          "gate_bit": 0,
+          "loop_bit": null,
+          "rueckschreibung": {
+            "erkenntnis": "Fakt 1: ZTI definiert den Prozess.",
+            "geschrieben": false,
+            "grund": "schon in der Bibliothek"
+          }
+        },
+        "delta": {
+          "geschrieben": false,
+          "state_status": "CLEAN"
+        },
+        "z1": {
+          "lib_hash": "315eeb8be960ebcaa0ea8e83c78520b2b0e1e2357dfbd1883cb468041135fca8",
+          "lib_len": 2,
+          "lib_ok": true,
+          "loop_tick": 1,
+          "loop_status": "CLEAN",
+          "loop_data": null,
+          "loop_konsistent": true
+        },
+        "pass": true
+      }
+    },
+    {
+      "test": "2_SCHREIBEN",
+      "data": {
+        "fall": "ERFOLG",
+        "bit": 1,
+        "z0": {
+          "lib_hash": "315eeb8be960ebcaa0ea8e83c78520b2b0e1e2357dfbd1883cb468041135fca8",
+          "lib_len": 2,
+          "lib_ok": true,
+          "loop_tick": 1,
+          "loop_status": "CLEAN",
+          "loop_data": null,
+          "loop_konsistent": true
+        },
+        "t": {
+          "neuer_fakt": "Fakt 3: Neuer Input.",
+          "rohfakt_gespeichert": true,
+          "bedarf": "ZTI Invariante",
+          "ergebnis": {
+            "prompt": "Fakt 1: ZTI definiert den Prozess.\nFakt 2: Invariante erzwingt Formstabilität.",
+            "herkunft": [
+              "Fakt 1: ZTI definiert den Prozess.",
+              "Fakt 2: Invariante erzwingt Formstabilität."
+            ],
+            "antwort": "Invariante definiert den Prozess",
+            "prompt_hash": "130cea7c71b9e46ab12fc2beac50cd3ff7aa7a99a17aa2ded5ba8e24f1271cb2",
+            "leer": false,
+            "wiederholt": false
+          }
+        },
+        "i": {
+          "gate_bit": 1,
+          "loop_bit": 1,
+          "rueckschreibung": {
+            "erkenntnis": "Invariante definiert den Prozess",
+            "geschrieben": true,
+            "grund": null
+          }
+        },
+        "delta": {
+          "geschrieben": true,
+          "state_status": "UPDATED"
+        },
+        "z1": {
+          "lib_hash": "cc136d1bde0e3ab67e684ef1271ba4d301f6e678fbf9745e9c10917a6aaee662",
+          "lib_len": 4,
+          "lib_ok": true,
+          "loop_tick": 2,
+          "loop_status": "UPDATED",
+          "loop_data": "Invariante definiert den Prozess",
+          "loop_konsistent": true
+        },
+        "pass": true
+      }
+    },
+    {
+      "test": "3_STOERFALL",
+      "data": {
+        "fall": "STOERFALL",
+        "bit": 0,
+        "fehler": "Datei nicht gefunden: /tmp/nicht_existierende_datei_zti_test_99.txt",
+        "z0": {
+          "lib_hash": null,
+          "lib_len": -1,
+          "lib_ok": false,
+          "loop_tick": 2,
+          "loop_status": "UPDATED",
+          "loop_data": "Invariante definiert den Prozess",
+          "loop_konsistent": true
+        },
+        "t": {
+          "exception": "ValueError"
+        },
+        "i": {
+          "gate": "ERROR"
+        },
+        "delta": {
+          "geschrieben": false,
+          "reset": true
+        },
+        "z1": {
+          "lib_hash": null,
+          "lib_len": -1,
+          "lib_ok": false,
+          "loop_tick": 3,
+          "loop_status": "CLEAN",
+          "loop_data": null,
+          "loop_konsistent": true
+        },
+        "pass": true
+      }
+    },
+    {
+      "test": "4_NEUER_FAKT_ABGELEHNTE_ABLEITUNG",
+      "data": {
+        "fall": "LEERLAUF_ODER_SKIP",
+        "bit": 0,
+        "z0": {
+          "lib_hash": "cc136d1bde0e3ab67e684ef1271ba4d301f6e678fbf9745e9c10917a6aaee662",
+          "lib_len": 4,
+          "lib_ok": true,
+          "loop_tick": 3,
+          "loop_status": "CLEAN",
+          "loop_data": null,
+          "loop_konsistent": true
+        },
+        "t": {
+          "neuer_fakt": "Fakt 4: Ein komplett neuer, noch nie gesehener Fakt.",
+          "rohfakt_gespeichert": true,
+          "bedarf": "Fakt",
+          "ergebnis": {
+            "prompt": "Fakt 1: ZTI definiert den Prozess.\nFakt 2: Invariante erzwingt Formstabilität.\nFakt 3: Neuer Input.",
+            "herkunft": [
+              "Fakt 1: ZTI definiert den Prozess.",
+              "Fakt 2: Invariante erzwingt Formstabilität.",
+              "Fakt 3: Neuer Input."
+            ],
+            "antwort": "Voellig woanders hergeholte Woerter ohne Bezug",
+            "prompt_hash": "818401ef2b12fbd70764b96b32111c7fad31347dee8501eb7c52a2eb054e8d02",
+            "leer": false,
+            "wiederholt": false
+          }
+        },
+        "i": {
+          "gate_bit": 0,
+          "loop_bit": null,
+          "rueckschreibung": {
+            "erkenntnis": "Voellig woanders hergeholte Woerter ohne Bezug",
+            "geschrieben": false,
+            "grund": "nicht aus herkunft ableitbar (fremde Woerter: ['bezug', 'hergeholte', 'ohne', 'voellig', 'woanders', 'woerter'])"
+          }
+        },
+        "delta": {
+          "geschrieben": false,
+          "state_status": "CLEAN"
+        },
+        "z1": {
+          "lib_hash": "8760029074e497b48d240fb8e27ff72c28f1282fd66189700a6d633b3478223c",
+          "lib_len": 5,
+          "lib_ok": true,
+          "loop_tick": 4,
+          "loop_status": "CLEAN",
+          "loop_data": null,
+          "loop_konsistent": true
+        },
+        "pass": true
+      }
+    }
+  ]
+}

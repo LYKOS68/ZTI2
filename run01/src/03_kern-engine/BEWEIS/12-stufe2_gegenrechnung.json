@@ -1,0 +1,13 @@
+{
+  "nachweis_stufe": "STUFE_2_FORMALE_KONSISTENZ_UND_GEGENPRUEFUNG",
+  "kriterien_erfuellt": {
+    "formale_funktion_definiert": true,
+    "eigenschaften_bewiesen": true,
+    "randfaelle_geprueft": true,
+    "code_funktion_identisch_nach_zeilenmatrix": true,
+    "gegenrechnung_bestanden": true
+  },
+  "getestete_kombinationen": 50144,
+  "abweichungen": 0,
+  "ergebnis": "PASS"
+}

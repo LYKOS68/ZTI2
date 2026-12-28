@@ -1,0 +1,22 @@
+{
+  "nachweis_stufe": "STUFE_3B_HARDWARE_BOARD_TEST",
+  "status_3a_rtl_simulation": "PASS",
+  "status_3b_physisches_fpga": "OFFEN / VORBEREITET",
+  "ziel_board": "Digilent Basys 3 Rev C (XC7A35T-1CPG236C)",
+  "einzelvektor_test": {
+    "eingabe": {
+      "z_in": 256,
+      "t_in": 5,
+      "phi_in": 0
+    },
+    "soll_referenz": {
+      "z": "0x105",
+      "phi": 1,
+      "bit": 1
+    },
+    "ist_antwort_physisch": null,
+    "physisch_bestanden": false
+  },
+  "status_stufe_4": "STRIKT GESPERRT (Wartet auf physisch_bestanden == true)",
+  "ergebnis": "OFFEN / VORBEREITET (Kein physischer UART-Port (/dev/ttyUSB*, /dev/ttyACM*, COM*) in der Ausführungsumgebung gefunden.)"
+}

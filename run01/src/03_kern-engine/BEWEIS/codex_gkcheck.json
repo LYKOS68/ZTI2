@@ -1,0 +1,67 @@
+{
+  "prozess": "GK-CHECK Betriebsscan → Befund → Maßnahmen",
+  "quelle": "https://kostenkiller-gastro.loewen-codex.com",
+  "fälle": [
+    {
+      "id": "F1_COMMIT",
+      "Z0_len": 0,
+      "Z1_len": 2,
+      "Gate_bit": 1,
+      "geschrieben": true,
+      "ZOOM_SEK": {
+        "sektion": "S2",
+        "zoom": "MAKRO",
+        "operator": "DELTA"
+      },
+      "trennung": {
+        "P1_ZTI": "ZTI nur Z/T/I/II/COMMIT PASS",
+        "P2_ABCD": "ABCD nur ALPHA..DELTA PASS",
+        "P3_ZOOM_SEK": "ZOOM+SEK nur Koordinaten PASS",
+        "P4_Kopplung": "ZTI bit=1 + ABCD loop_bit=1 + ZOOM_SEK S2/MAKRO gekoppelt",
+        "P5_Gate": "DELTA 0/1 -> ZTI Bit 1",
+        "P6_Commit": "Bit 0 -> kein COMMIT der Ableitung (geschrieben=True), Bit 1 -> COMMIT"
+      },
+      "pass": true
+    },
+    {
+      "id": "F2_DROP_CLEAN",
+      "Z0_len": 2,
+      "Z1_len": 3,
+      "Gate_bit": 0,
+      "grund": "Gate=0 nicht ableitbar",
+      "pass": true
+    },
+    {
+      "id": "F3_DUPLIKAT",
+      "ang": false,
+      "Z1_len": 3,
+      "pass": true
+    },
+    {
+      "id": "F4_WIEDERHOLBAR",
+      "Gate_a": 1,
+      "Gate_b": 1,
+      "hash_gleich": true,
+      "pass": true
+    }
+  ],
+  "ergebnis": "PASS",
+  "offene_punkte": {
+    "O1": "ZOOM+SEK.yaml bit_0 CHARLIE.RESET vs ABCD.yaml DELTA.RESET — hier Gate 0 via CharlieGuard CLEAN (loop.charlie) ausgeführt, DELTA nur bei 1. Entscheidung offen, nicht vermischt.",
+    "O2": "ZOOM+SEK.yaml S5 BIT:1 + STATUS:CLEAN vs UPDATED — hier Gate 1 -> UPDATED, Gate 0 -> CLEAN strikt. S5 Beispiel bleibt offen, nicht still korrigiert.",
+    "status": "BEOBACHTET OFFEN"
+  },
+  "invarianten": {
+    "I_monoton": "x_t+1 >= x_t — gehalten",
+    "II_K_MAX": "|y|<= 3 — gehalten",
+    "III_hash": "hash==Absicht — gehalten",
+    "Gate_0_1": "0 CLEAN kein COMMIT Ableitung, 1 UPDATED COMMIT — gehalten",
+    "Trennung": "ZTI I7, ABCD I6, ZOOM+SEK I6 — keine Vermischung — gehalten (P1-P3 PASS)"
+  },
+  "abbildung": {
+    "ZTI": "Z=Betriebsscan, T=Analyse, I=Befund, II=Ableitungsprüfung, COMMIT=Maßnahmenzustand",
+    "ABCD": "ALPHA Scan erfassen, BRAVO Analyse, CHARLIE Befund prüfen, DELTA Synthese+Gate",
+    "ZOOM_SEK": "S1 Material/Formalanalyse MESO/ALPHA, S2 Strukturierung MAKRO/DELTA, S3 Umsetzung etc. — nur Koordinaten",
+    "unterschied_lagebild": "Lagebild: Zustand→Snapshot→Validierung→Gate; GK-CHECK: Scan→Analyse→Befund→Ableitung→Maßnahmen"
+  }
+}

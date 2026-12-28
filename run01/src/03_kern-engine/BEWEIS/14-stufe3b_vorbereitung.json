@@ -1,0 +1,45 @@
+{
+  "nachweis_stufe": "STUFE_3B_HARDWARE_PREPARATION",
+  "status_3a_rtl_simulation": "PASS",
+  "status_3b_physisches_fpga": "OFFEN (Vorbereitet & Spezifiziert)",
+  "schritt_definition_2_0": {
+    "ziel": "Überführung der verifizierten RTL-Netzliste gatter_netzwerk64.v auf physische FPGA-Hardware inklusive Bitstream-Synthese und Pinbelegung.",
+    "mindestkriterien": [
+      "Festlegung von Ziel-FPGA, Entwicklungsboard und Synthese-Toolchain",
+      "Erstellung der Constraint-Datei (XDC/UCF) mit Pinbelegung und 100MHz Taktquelle",
+      "Synthese & Bitstream-Generierung aus gatter_netzwerk64.v",
+      "Physischer Hardware-Test mit 10.000 Referenzvektoren auf I/O-Pins",
+      "Bit-exakte Übereinstimmung (Hardwareausgabe == Referenzausgabe)"
+    ],
+    "qualitaetskriterien": [
+      "Null Bit-Abweichungen an physischen Pins",
+      "Deterministische Signalstabilität an posedge clk",
+      "Keine Hochrechnungen oder Schätzwerte"
+    ],
+    "erlaubte_mittel": [
+      "gatter_netzwerk64.v",
+      "tb_gatter_netzwerk64.v",
+      "gatter_netzwerk64.xdc",
+      "Vivado / Yosys Toolchain",
+      "Python Testbench-Orchestrierung"
+    ],
+    "erwartetes_ergebnis": "Durchgeführter physischer Hardware-Test mit gemessenen Signalen.",
+    "pruefverfahren": "Bit-für-Bit Vergleicher zwischen Hardware-Signal und f_formal.",
+    "fehlerbedingungen": "Jede Signalabweichung, fehlerhafter Reset oder abgebrochene Synthese.",
+    "verbote": [
+      "Keine Hochrechnungen oder Schätzungen als Messwerte verwenden",
+      "Keine Änderung der geprüften Funktion während der Messung",
+      "Keine Energie-, Nanosekunden- oder Wirtschaftlichkeitsbehauptungen vor Stufe 4-6"
+    ]
+  },
+  "hardware_spezifikation": {
+    "fpga_baustein": "Xilinx Artix-7 XC7A35T-1CPG236C",
+    "entwicklungsplatine": "Digilent Basys 3 / Arty A7-35T",
+    "synthese_werkzeug": "Xilinx Vivado Design Suite / Yosys Open FPGA Stack",
+    "taktquelle": "100.000 MHz Oszillator (10.0 ns Taktperiode) an Pin W5",
+    "reset_taste": "Pushbutton active-low an Pin U18",
+    "pinbelegung_datei": "src/07_fpga-hardware/gatter_netzwerk64.xdc",
+    "hdl_quelle": "src/07_fpga-hardware/gatter_netzwerk64.v"
+  },
+  "ergebnis": "VORBEREITET"
+}

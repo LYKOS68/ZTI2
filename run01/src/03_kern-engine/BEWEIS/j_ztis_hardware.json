@@ -1,0 +1,55 @@
+{
+  "beweise": {
+    "A_repr_invarianz": {
+      "pass": true,
+      "klassen": 3,
+      "beispiel": {
+        "x": [
+          65537,
+          5,
+          64
+        ],
+        "y": [
+          1,
+          5,
+          0
+        ],
+        "canon": [
+          1,
+          5,
+          0
+        ],
+        "J": [
+          6,
+          1,
+          1
+        ]
+      }
+    },
+    "B_RTL_Formal": {
+      "pass": true,
+      "vektoren": 10000,
+      "mismatches": 0,
+      "canon_J_gleich_F": true
+    },
+    "C_FPGA_physisch": {
+      "pass": false,
+      "status": "OFFEN",
+      "grund": "STUFE_3B OFFEN, kein physisches Board, Hochrechnungen verboten (vorbereitung_stufe3b.py:59)"
+    }
+  },
+  "ergebnis": "A PASS, B PASS, C OFFEN",
+  "trennung": {
+    "Sprache": "canon Äquivalenz",
+    "Funktion": "J / F_formal",
+    "RTL": "FPGA_GatterNetzwerk64_RTL",
+    "Physisch": "FPGA Board Basys 3"
+  },
+  "verweise": {
+    "J_ZTIS": "Abbildung Wort->Funktion + 38/38 Doppelbeweis (vorgelegt)",
+    "canon": "z&0xFFFF, t&0xFFFF, phi&0x3F",
+    "F": "F(z,t,phi) z16,t16,phi6 gate=(t16!=0 and (z16&t16)!=t16) z' phi' (sim_fpga_hardware.py:62)",
+    "RTL": "gatter_netzwerk64.v:32 mask=z^t, sim_fpga_hardware.py:43 10k",
+    "STUFE_3B": "vorbereitung_stufe3b.py:77, spezifikation_stufe3b.py:77, test_board_hardware.py:47 OFFEN"
+  }
+}

@@ -1,0 +1,221 @@
+{
+  "beweisstueck": "kern_5 = kern_4 + rueckschreibung",
+  "abbildung": "Z / T / I / Delta (Roman)",
+  "einzige_neue_mechanik": "rueckschreibung(datei_pfad, ergebnis) -> dict{erkenntnis, geschrieben, grund}",
+  "gate": [
+    "nicht leer",
+    "nicht schon Fakt",
+    "jedes Inhaltswort aus herkunft (Wort-Ueberlappungs-Proxy)",
+    "kein woertliches Echo"
+  ],
+  "delta": "geschrieben=True nur bei bestandenem Gate -> kern_1 (I/III/Idempotenz erneut)",
+  "grenze": "'ableitbar' ist ein Wort-Ueberlappungs-Proxy, keine semantische Ableitbarkeit",
+  "erhalten_unveraendert": [
+    "kern_1..kern_4",
+    "holen/bauen/modellaufruf",
+    "Engine-Op (x+z,y)"
+  ],
+  "geprueft_am": "2026-08-29T06:31:42",
+  "teile": {
+    "Z - ZUSTAND": {
+      "checks": [
+        {
+          "name": "kern_5 reicht kern_4-Zustaende durch (6-Tupel)",
+          "erwartet": "6",
+          "gemessen": "6",
+          "pass": true
+        },
+        {
+          "name": "Zustand aus kern_4: ergebnis + herkunft + kontext vorhanden",
+          "erwartet": "True",
+          "gemessen": "True",
+          "pass": true
+        },
+        {
+          "name": "keine gueltige Erkenntnis -> Bibliothek byte-identisch nach Rueckschreibung",
+          "erwartet": "'76c12c8166ce7fde76cb4c9d2441bd79c61def7a7f6d4f6dcdb97bbf80433a2f'",
+          "gemessen": "'76c12c8166ce7fde76cb4c9d2441bd79c61def7a7f6d4f6dcdb97bbf80433a2f'",
+          "pass": true
+        },
+        {
+          "name": "keine gueltige Erkenntnis -> geschrieben False",
+          "erwartet": "False",
+          "gemessen": "False",
+          "pass": true
+        }
+      ],
+      "bestanden": true
+    },
+    "T - TRANSFORMATION": {
+      "checks": [
+        {
+          "name": "Antwort -> einzeilige Erkenntnis (Whitespace normalisiert)",
+          "erwartet": "'apfel ist rot'",
+          "gemessen": "'apfel ist rot'",
+          "pass": true
+        },
+        {
+          "name": "Erkenntnis enthaelt keinen Zeilenumbruch",
+          "erwartet": "True",
+          "gemessen": "True",
+          "pass": true
+        },
+        {
+          "name": "deterministisch: gleiches ergebnis -> gleiches rueck",
+          "erwartet": "{'erkenntnis': 'apfel ist rot', 'geschrieben': False, 'grund': 'schon in der Bibliothek'}",
+          "gemessen": "{'erkenntnis': 'apfel ist rot', 'geschrieben': False, 'grund': 'schon in der Bibliothek'}",
+          "pass": true
+        }
+      ],
+      "bestanden": true
+    },
+    "I - INFORMATION (Gate)": {
+      "checks": [
+        {
+          "name": "leere Antwort -> nicht geschrieben",
+          "erwartet": "False",
+          "gemessen": "False",
+          "pass": true
+        },
+        {
+          "name": "Erkenntnis schon Fakt -> grund 'schon in der Bibliothek'",
+          "erwartet": "'schon in der Bibliothek'",
+          "gemessen": "'schon in der Bibliothek'",
+          "pass": true
+        },
+        {
+          "name": "woertliches Echo (herkunft-Zettel, nicht in Bibliothek) -> grund 'Echo'",
+          "erwartet": "'bloesses Echo eines Kontext-Zettels'",
+          "gemessen": "'bloesses Echo eines Kontext-Zettels'",
+          "pass": true
+        },
+        {
+          "name": "fremde Woerter (nicht in herkunft) -> nicht ableitbar",
+          "erwartet": "False",
+          "gemessen": "False",
+          "pass": true
+        },
+        {
+          "name": "  grund nennt die fremden Woerter",
+          "erwartet": "True",
+          "gemessen": "True",
+          "pass": true
+        },
+        {
+          "name": "Synthese aus herkunft-Woertern, neu, kein Echo -> geschrieben True",
+          "erwartet": "True",
+          "gemessen": "True",
+          "pass": true
+        },
+        {
+          "name": "  Synthese steht danach als Fakt in der Bibliothek",
+          "erwartet": "True",
+          "gemessen": "True",
+          "pass": true
+        }
+      ],
+      "bestanden": true
+    },
+    "Delta - INTEGRATION / KONSEQUENZ": {
+      "checks": [
+        {
+          "name": "Gate bestanden -> Delta: geschrieben True",
+          "erwartet": "True",
+          "gemessen": "True",
+          "pass": true
+        },
+        {
+          "name": "Delta -> Erkenntnis via kern_1 als neuer Fakt (Bibliothek +2: Eingabe + Erkenntnis)",
+          "erwartet": "6",
+          "gemessen": "6",
+          "pass": true
+        },
+        {
+          "name": "Delta -> hash(datei) enthaelt die Erkenntnis-Zeile",
+          "erwartet": "True",
+          "gemessen": "True",
+          "pass": true
+        },
+        {
+          "name": "Wiederholung -> Erkenntnis schon da -> kein zweites Delta",
+          "erwartet": "False",
+          "gemessen": "False",
+          "pass": true
+        },
+        {
+          "name": "Wiederholung -> Bibliothek waechst nicht",
+          "erwartet": "6",
+          "gemessen": "6",
+          "pass": true
+        },
+        {
+          "name": "Wiederholung -> grund 'schon in der Bibliothek'",
+          "erwartet": "'schon in der Bibliothek'",
+          "gemessen": "'schon in der Bibliothek'",
+          "pass": true
+        },
+        {
+          "name": "kaputte Bibliothek -> ValueError vor Rueckschreibung (kein Delta)",
+          "erwartet": "True",
+          "gemessen": "True",
+          "pass": true
+        },
+        {
+          "name": "kaputt -> Datei byte-identisch (kein APPLY/STORE)",
+          "erwartet": "'66c98d9d233816e77a490bd2127c12a900e0f1b1138b82bef55f6017571c0042'",
+          "gemessen": "'66c98d9d233816e77a490bd2127c12a900e0f1b1138b82bef55f6017571c0042'",
+          "pass": true
+        },
+        {
+          "name": "leerer Kontext -> antwort None -> kein Delta",
+          "erwartet": "False",
+          "gemessen": "False",
+          "pass": true
+        },
+        {
+          "name": "(seed-Fall: Gate nicht bestanden - grund)",
+          "erwartet": "True",
+          "gemessen": "True",
+          "pass": true
+        }
+      ],
+      "bestanden": true
+    },
+    "REGRESSION kern_1..kern_4 (unveraendert)": {
+      "checks": [
+        {
+          "name": "I - Bibliothek +1 (Eingabe-Fakt via kern_1)",
+          "erwartet": "2",
+          "gemessen": "2",
+          "pass": true
+        },
+        {
+          "name": "III - hash(datei) == hash('test\\nregr fakt\\n')",
+          "erwartet": "'2aca93f470091c50499a15dc0bf357711c067239f913c8f43af8e53f1132ae3d'",
+          "gemessen": "'2aca93f470091c50499a15dc0bf357711c067239f913c8f43af8e53f1132ae3d'",
+          "pass": true
+        },
+        {
+          "name": "II - |kontext| <= K",
+          "erwartet": "True",
+          "gemessen": "True",
+          "pass": true
+        },
+        {
+          "name": "kern_4-Ergebnis unveraendert vorhanden",
+          "erwartet": "True",
+          "gemessen": "True",
+          "pass": true
+        },
+        {
+          "name": "Idempotenz - zweiter kern_5 selber Eingabe-Fakt -> angehaengt False",
+          "erwartet": "False",
+          "gemessen": "False",
+          "pass": true
+        }
+      ],
+      "bestanden": true
+    }
+  },
+  "ergebnis": "BESTANDEN"
+}

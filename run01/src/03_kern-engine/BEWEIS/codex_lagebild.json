@@ -1,0 +1,60 @@
+{
+  "prozess": "Lagebild Snapshot 06:00",
+  "quelle": "https://loewen-codex.com + /forschung.html",
+  "fälle": [
+    {
+      "id": "F1_VALID_UPDATED",
+      "snapshot": "LAGE 2026-09-20 06:00 VERFÜGBAR — Weltnews: Test | Quelle: dpa | Zeitpunkt: 06:00 | Märkte: letzter Stand | Freigabe: Julien",
+      "Gate_geschrieben": true,
+      "loop_bit": 1,
+      "Z0_len": 0,
+      "Z1_len": 2,
+      "ZOOM_SEK": {
+        "sektion": "S3",
+        "zoom": "MESO/MIKRO",
+        "operator": "BRAVO",
+        "gate": true,
+        "status": "UPDATED"
+      },
+      "pass": true
+    },
+    {
+      "id": "F2_INVALID_CLEAN",
+      "snapshot": "LAGE 2026-09-20 live aktuell VERFÜGBAR — alles gut",
+      "Gate_geschrieben": false,
+      "grund": "Gate=0 Bravo 0/1",
+      "Z0_len": 2,
+      "Z1_len": 3,
+      "loop_bit": 0,
+      "pass": true
+    },
+    {
+      "id": "F3_DUPLIKAT_LEERLAUF",
+      "ang": false,
+      "Z1_len": 3,
+      "pass": true
+    },
+    {
+      "id": "F4_WIEDERHOLBAR",
+      "Gate_a": true,
+      "Gate_b": true,
+      "hash_gleich": true,
+      "pass": true
+    }
+  ],
+  "ergebnis": "PASS",
+  "invarianten": {
+    "I_monoton": "x_t+1 >= x_t — gehalten (lies_text/hash)",
+    "II_K_MAX": "|y|<= 3 — gehalten",
+    "III_hash": "hash(read_file)==hash(Absicht) — gehalten",
+    "Gate_0_1": "0=DROP/CLEAN, 1=PASS/COMMIT — gehalten (engine.rueckschreibung + loop Bravo/Charlie/Delta)",
+    "ZOOM_SEK_rein": "Sektion=Zeit, Zoom=Raum, Operator=Handlung — getrennt (ZOOM+SEK.yaml:6)"
+  },
+  "abbildung": {
+    "ZTI": "Z=Lagebild-Zustand, T=Snapshot erzeugen, I=Prüfung Quelle+Zeitpunkt+Freigabe, II=Gesamtbindung (nicht 06:00 um 18:00 als aktuell), COMMIT=neuer Zustand/RESET",
+    "ABCD": "ALPHA Material/Zustand vor, BRAVO T ausführen, CHARLIE I prüfen, DELTA Gate entscheiden",
+    "ZOOM_SEK": "SEKTION wann im Zyklus (S3 Umsetzung), ZOOM wo der Blick (MESO/MIKRO), Operator wer handelt (BRAVO)",
+    "forschung": "6 Zustände Declared..Measured effective, 7 Belegstufen E0..E6, Kette Gebaut!=Gelaufen, Hash!=Wahrheit loewen-codex.com/forschung.html"
+  },
+  "dossier_hinweis": "1-seitiges Dossier docs/CODEX-NACHWEIS-JULIEN.md ergänzt diesen Lauf mit Stufe1/2, ZTI-Lauf, Loop Belegen."
+}

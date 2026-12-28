@@ -1,0 +1,218 @@
+{
+  "beweisstueck": "ollama_adapter_zti",
+  "vertrag": "Z0 -> T (HTTP Ollama) -> I -> S/Delta (Gate) -> Z1",
+  "faelle_geprueft": [
+    "HTTP_ERFOLG",
+    "HTTP_EMPTY",
+    "HTTP_HALLUCINATION",
+    "HTTP_CONNECTION_ERROR"
+  ],
+  "ergebnis": "BESTANDEN",
+  "code_hash": "9258e0a25631f415a0bd96b2bb80a6144e6d35106de5efa59c747495d1954180",
+  "protokoll": [
+    {
+      "test": "1_HTTP_ERFOLG",
+      "data": {
+        "fall": "ERFOLG",
+        "bit": 1,
+        "z0": {
+          "lib_hash": "315eeb8be960ebcaa0ea8e83c78520b2b0e1e2357dfbd1883cb468041135fca8",
+          "lib_len": 2,
+          "lib_ok": true,
+          "loop_tick": 0,
+          "loop_status": "SLEEP",
+          "loop_data": null,
+          "loop_konsistent": true
+        },
+        "t": {
+          "neuer_fakt": "Fakt 3: Neuer Input.",
+          "rohfakt_gespeichert": true,
+          "bedarf": "ZTI Invariante",
+          "ergebnis": {
+            "prompt": "Fakt 1: ZTI definiert den Prozess.\nFakt 2: Invariante erzwingt Formstabilität.",
+            "herkunft": [
+              "Fakt 1: ZTI definiert den Prozess.",
+              "Fakt 2: Invariante erzwingt Formstabilität."
+            ],
+            "antwort": "Invariante definiert den Prozess",
+            "prompt_hash": "130cea7c71b9e46ab12fc2beac50cd3ff7aa7a99a17aa2ded5ba8e24f1271cb2",
+            "leer": false,
+            "wiederholt": false
+          }
+        },
+        "i": {
+          "gate_bit": 1,
+          "loop_bit": 1,
+          "rueckschreibung": {
+            "erkenntnis": "Invariante definiert den Prozess",
+            "geschrieben": true,
+            "grund": null
+          }
+        },
+        "delta": {
+          "geschrieben": true,
+          "state_status": "UPDATED"
+        },
+        "z1": {
+          "lib_hash": "cc136d1bde0e3ab67e684ef1271ba4d301f6e678fbf9745e9c10917a6aaee662",
+          "lib_len": 4,
+          "lib_ok": true,
+          "loop_tick": 1,
+          "loop_status": "UPDATED",
+          "loop_data": "Invariante definiert den Prozess",
+          "loop_konsistent": true
+        },
+        "pass": true
+      }
+    },
+    {
+      "test": "2_HTTP_EMPTY",
+      "data": {
+        "fall": "LEERLAUF_ODER_SKIP",
+        "bit": 0,
+        "z0": {
+          "lib_hash": "cc136d1bde0e3ab67e684ef1271ba4d301f6e678fbf9745e9c10917a6aaee662",
+          "lib_len": 4,
+          "lib_ok": true,
+          "loop_tick": 1,
+          "loop_status": "UPDATED",
+          "loop_data": "Invariante definiert den Prozess",
+          "loop_konsistent": true
+        },
+        "t": {
+          "neuer_fakt": "Fakt 1: ZTI definiert den Prozess.",
+          "rohfakt_gespeichert": false,
+          "bedarf": "ZTI Invariante",
+          "ergebnis": {
+            "prompt": "Fakt 1: ZTI definiert den Prozess.\nFakt 2: Invariante erzwingt Formstabilität.\nInvariante definiert den Prozess",
+            "herkunft": [
+              "Fakt 1: ZTI definiert den Prozess.",
+              "Fakt 2: Invariante erzwingt Formstabilität.",
+              "Invariante definiert den Prozess"
+            ],
+            "antwort": "",
+            "prompt_hash": "4de24a0e1b918fe86aebcb9ab1cdfb046773a29c7ed81be5561722cf44662a00",
+            "leer": false,
+            "wiederholt": false
+          }
+        },
+        "i": {
+          "gate_bit": 0,
+          "loop_bit": null,
+          "rueckschreibung": {
+            "erkenntnis": null,
+            "geschrieben": false,
+            "grund": "keine Antwort (leerer/wiederholter Lauf)"
+          }
+        },
+        "delta": {
+          "geschrieben": false,
+          "state_status": "CLEAN"
+        },
+        "z1": {
+          "lib_hash": "cc136d1bde0e3ab67e684ef1271ba4d301f6e678fbf9745e9c10917a6aaee662",
+          "lib_len": 4,
+          "lib_ok": true,
+          "loop_tick": 2,
+          "loop_status": "CLEAN",
+          "loop_data": "Invariante definiert den Prozess",
+          "loop_konsistent": true
+        },
+        "pass": true
+      }
+    },
+    {
+      "test": "3_HTTP_HALLUCINATION",
+      "data": {
+        "fall": "LEERLAUF_ODER_SKIP",
+        "bit": 0,
+        "z0": {
+          "lib_hash": "cc136d1bde0e3ab67e684ef1271ba4d301f6e678fbf9745e9c10917a6aaee662",
+          "lib_len": 4,
+          "lib_ok": true,
+          "loop_tick": 2,
+          "loop_status": "CLEAN",
+          "loop_data": "Invariante definiert den Prozess",
+          "loop_konsistent": true
+        },
+        "t": {
+          "neuer_fakt": "Fakt 1: ZTI definiert den Prozess.",
+          "rohfakt_gespeichert": false,
+          "bedarf": "ZTI Invariante",
+          "ergebnis": {
+            "prompt": "Fakt 1: ZTI definiert den Prozess.\nFakt 2: Invariante erzwingt Formstabilität.\nInvariante definiert den Prozess",
+            "herkunft": [
+              "Fakt 1: ZTI definiert den Prozess.",
+              "Fakt 2: Invariante erzwingt Formstabilität.",
+              "Invariante definiert den Prozess"
+            ],
+            "antwort": "Das Universum ist blau und unendlich",
+            "prompt_hash": "4de24a0e1b918fe86aebcb9ab1cdfb046773a29c7ed81be5561722cf44662a00",
+            "leer": false,
+            "wiederholt": false
+          }
+        },
+        "i": {
+          "gate_bit": 0,
+          "loop_bit": null,
+          "rueckschreibung": {
+            "erkenntnis": "Das Universum ist blau und unendlich",
+            "geschrieben": false,
+            "grund": "nicht aus herkunft ableitbar (fremde Woerter: ['blau', 'das', 'ist', 'und', 'unendlich', 'universum'])"
+          }
+        },
+        "delta": {
+          "geschrieben": false,
+          "state_status": "CLEAN"
+        },
+        "z1": {
+          "lib_hash": "cc136d1bde0e3ab67e684ef1271ba4d301f6e678fbf9745e9c10917a6aaee662",
+          "lib_len": 4,
+          "lib_ok": true,
+          "loop_tick": 3,
+          "loop_status": "CLEAN",
+          "loop_data": "Invariante definiert den Prozess",
+          "loop_konsistent": true
+        },
+        "pass": true
+      }
+    },
+    {
+      "test": "4_HTTP_CONNECTION_ERROR",
+      "data": {
+        "fall": "STOERFALL",
+        "bit": 0,
+        "fehler": "Ollama-Verbindungsfehler (http://127.0.0.1:11499/api/chat): <urlopen error timed out>",
+        "z0": {
+          "lib_hash": "cc136d1bde0e3ab67e684ef1271ba4d301f6e678fbf9745e9c10917a6aaee662",
+          "lib_len": 4,
+          "lib_ok": true,
+          "loop_tick": 3,
+          "loop_status": "CLEAN",
+          "loop_data": "Invariante definiert den Prozess",
+          "loop_konsistent": true
+        },
+        "t": {
+          "exception": "ConnectionError"
+        },
+        "i": {
+          "gate": "ERROR"
+        },
+        "delta": {
+          "geschrieben": false,
+          "reset": true
+        },
+        "z1": {
+          "lib_hash": "cc136d1bde0e3ab67e684ef1271ba4d301f6e678fbf9745e9c10917a6aaee662",
+          "lib_len": 4,
+          "lib_ok": true,
+          "loop_tick": 4,
+          "loop_status": "CLEAN",
+          "loop_data": null,
+          "loop_konsistent": true
+        },
+        "pass": true
+      }
+    }
+  ]
+}

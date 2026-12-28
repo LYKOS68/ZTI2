@@ -1,0 +1,35 @@
+{
+  "prozess": "Loewen Ledger Rechnung->Zahlen->Export",
+  "quelle": "https://loewen-codex.com/einheiten/loewen-ledger/",
+  "fälle": [
+    {
+      "id": "F1_ZTI",
+      "ZTI_ID": "ZTI-LEDGER-001",
+      "I7": "PASS",
+      "pass": true
+    },
+    {
+      "id": "F2_ABCD",
+      "ABCD_ID": "ABCD-LEDGER-001",
+      "I6": "PASS",
+      "pass": true
+    },
+    {
+      "id": "F3_ZOOM_SEK",
+      "COORD_ID": "ZS-LEDGER-001",
+      "G1": "PASS",
+      "pass": true
+    },
+    {
+      "id": "F4_CROSS",
+      "kopplung": "ZTI-LEDGER-001->ABCD-LEDGER-001+ZS-LEDGER-001",
+      "Gate": 1,
+      "pass": true
+    },
+    {
+      "id": "F4b_unvollstaendig",
+      "pass": true
+    }
+  ],
+  "ergebnis": "PASS"
+}

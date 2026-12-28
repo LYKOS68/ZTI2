@@ -1,0 +1,28 @@
+{
+  "nachweis_stufe": "STUFE_3A_RTL_SIMULATION_VERIFIED",
+  "status_3a_rtl_simulation": "PASS",
+  "status_3b_physisches_fpga": "OFFEN (Wartet auf FPGA Synthese, Bitstream & Board-Test)",
+  "hardware_schnittstelle": {
+    "inputs": [
+      "clk",
+      "rst_n",
+      "z_in[15:0]",
+      "t_in[15:0]",
+      "phi_in[5:0]"
+    ],
+    "outputs": [
+      "z_out[15:0]",
+      "phi_out[5:0]",
+      "gate_bit_out",
+      "gate_mask_out[15:0]"
+    ]
+  },
+  "pruefungen_3a": {
+    "reset_verhalten_geprueft": true,
+    "16bit_addition_begrenzt": true,
+    "taktflanken_verhalten_geprueft": true,
+    "vektoren_geprueft": 10000,
+    "bit_abweichungen": 0
+  },
+  "ergebnis_3a": "PASS"
+}

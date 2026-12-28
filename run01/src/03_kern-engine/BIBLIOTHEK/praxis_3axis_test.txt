@@ -1,0 +1,2 @@
+PRAXIS anmeldung wartend patient vorhanden dokument bereit rueckruf offen
+anmeldung wartend | patient vorhanden | dokument bereit

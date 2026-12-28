@@ -1,0 +1,55 @@
+{
+  "fälle": [
+    {
+      "id": "F1_frisch_FAKT",
+      "ang": true,
+      "status": "FAKT",
+      "pass": true
+    },
+    {
+      "id": "F2_gewichtung_FAKT_vor_PREFAKTUM",
+      "gewichtet": [
+        "Charge 4721 30 Paletten MHD 12/27",
+        "Charge 4722 10 Paletten MHD 01/28"
+      ],
+      "markiert": [
+        "Charge 4721 30 Paletten MHD 12/27",
+        "[PREFAKTUM] Charge 4722 10 Paletten MHD 01/28"
+      ],
+      "pass": true
+    },
+    {
+      "id": "F3_TTL_degradiert",
+      "degraded": [
+        "Charge 4721 30 Paletten MHD 12/27",
+        "Charge 4723 5 Paletten MHD 02/28"
+      ],
+      "pass": true
+    },
+    {
+      "id": "F4_monoton_trotz_degradation",
+      "lib_len": 3,
+      "hash_ok": true,
+      "pass": true
+    },
+    {
+      "id": "F5_beschaedigt_fail_closed",
+      "error": "Beschädigtes Prefaktum-Metadatum in Zeile 2",
+      "pass": true
+    }
+  ],
+  "invarianten": {
+    "I_monoton": "x_t+1 >= x_t (nie Löschen) — gehalten",
+    "III_hash": "hash(read_file)==hash(Absicht) — gehalten",
+    "IV_prefaktum": "status in [FAKT,PREFAKTUM] and FAKT->Gewicht 1.0 PREFAKTUM->0.5 and TTL degradiert — gehalten",
+    "II_K_MAX": "|y|<= 3 — gehalten (holen unverändert)"
+  },
+  "ergebnis": "PASS",
+  "meta": {
+    "lib": "C:\\Users\\RPC\\Desktop\\ZTI\\historical_backup\\src\\03_kern-engine\\BIBLIOTHEK\\test.txt",
+    "meta": "C:\\Users\\RPC\\Desktop\\ZTI\\historical_backup\\src\\03_kern-engine\\BIBLIOTHEK\\prefaktum.jsonl",
+    "K_MAX_ZETTEL": 3,
+    "TTL_SEC": 2,
+    "note": "1 Datei (dieses Script) + 1 JSON (dieser Beweis), historical_backup unberührt. x monoton bleibt, Prefaktum ist Schicht drauf."
+  }
+}

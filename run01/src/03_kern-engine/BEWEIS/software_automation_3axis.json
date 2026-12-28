@@ -1,0 +1,35 @@
+{
+  "prozess": "Software Prozess->Automatisierung->Ergebnis",
+  "quelle": "https://loewen-codex.com/einheiten/software-systeme/",
+  "fälle": [
+    {
+      "id": "F1_ZTI",
+      "ZTI_ID": "ZTI-SOFTWARE-001",
+      "I7": "PASS",
+      "pass": true
+    },
+    {
+      "id": "F2_ABCD",
+      "ABCD_ID": "ABCD-SOFTWARE-001",
+      "I6": "PASS",
+      "pass": true
+    },
+    {
+      "id": "F3_ZOOM_SEK",
+      "COORD_ID": "ZS-SOFTWARE-001",
+      "G1": "PASS",
+      "pass": true
+    },
+    {
+      "id": "F4_CROSS",
+      "kopplung": "ZTI-SOFTWARE-001->ABCD-SOFTWARE-001+ZS-SOFTWARE-001",
+      "Gate": 1,
+      "pass": true
+    },
+    {
+      "id": "F4b_unvollstaendig",
+      "pass": true
+    }
+  ],
+  "ergebnis": "PASS"
+}

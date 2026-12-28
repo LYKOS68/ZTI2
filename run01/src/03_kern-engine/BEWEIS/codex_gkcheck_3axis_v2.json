@@ -1,0 +1,62 @@
+{
+  "prozess": "GK-CHECK 3-Axis V2 ID-gekoppelt",
+  "fälle": [
+    {
+      "id": "F1_ZTI",
+      "ZTI_ID": "ZTI-001",
+      "kette": [
+        "Z",
+        "T",
+        "I",
+        "II",
+        "COMMIT"
+      ],
+      "I7": "PASS",
+      "pass": true
+    },
+    {
+      "id": "F2_ABCD",
+      "ABCD_ID": "ABCD-001",
+      "I6": "PASS",
+      "permutation": [
+        "ALPHA",
+        "BRAVO",
+        "CHARLIE",
+        "DELTA"
+      ],
+      "pass": true
+    },
+    {
+      "id": "F3_ZOOM_SEK",
+      "COORD_ID": "ZS-001",
+      "G1": "PASS",
+      "I6": "PASS",
+      "sektion": "S2",
+      "pass": true
+    },
+    {
+      "id": "F4_CROSS",
+      "kopplung": "ZTI-001->ABCD-001+ZS-001",
+      "Gate": 1,
+      "COMMIT": 1,
+      "negativ": "ZOOM->Gate UNGUELTIG PASS",
+      "pass": true
+    },
+    {
+      "id": "F4b_unvollstaendig",
+      "incomplete": {
+        "zti_id": "ZTI-001",
+        "actor_id": null,
+        "coord_id": "ZS-001"
+      },
+      "erwartet": "UNVOLLSTAENDIG",
+      "pass": true
+    }
+  ],
+  "ergebnis": "PASS",
+  "offene": {
+    "O1": "CHARLIE vs DELTA RESET OFFEN",
+    "O2": "S5 BIT1 CLEAN vs UPDATED OFFEN",
+    "C_FPGA": "OFFEN"
+  }
+}

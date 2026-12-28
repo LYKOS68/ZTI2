@@ -1,0 +1,52 @@
+{
+  "use_case": "HawkingMVR + Lagebild Snapshot 06:00",
+  "fälle": [
+    {
+      "id": "F1_ZTI",
+      "mapping": {
+        "INITIALIZED": "Z",
+        "CONTEXT_SET": "T",
+        "DIVERGENCE_SET": "T",
+        "OUTPUT_GENERATED": "I",
+        "AUDITED": "II",
+        "REENTRY_POINT": "COMMIT"
+      },
+      "Gate": 1,
+      "COMMIT": 1,
+      "pass": true
+    },
+    {
+      "id": "F2_ABCD",
+      "roles": {
+        "init_identity": "ALPHA",
+        "set_context": "BRAVO",
+        "generate_output": "BRAVO",
+        "audit_output": "CHARLIE",
+        "trace": "DELTA"
+      },
+      "pass": true
+    },
+    {
+      "id": "F3_ZOOM_SEK",
+      "coord": {
+        "sektion": "S3",
+        "zoom": "MESO",
+        "operator": "BRAVO"
+      },
+      "G1": "PASS",
+      "pass": true
+    },
+    {
+      "id": "F4_CROSS",
+      "hawking_lagebild": "gekoppelt via IDs ZTI-001->ABCD-001+ZS-001",
+      "pass": true
+    },
+    {
+      "id": "F4b_negativ",
+      "ZOOM_Gate": "UNGUELTIG PASS",
+      "pass": true
+    }
+  ],
+  "ergebnis": "PASS",
+  "core": "HawkingMVR = Ausführung+Nachweisrahmen, Lagebild = Domäne, ZTI=WAS ABCD=WER ZOOM+SEK=WO/WANN"
+}
